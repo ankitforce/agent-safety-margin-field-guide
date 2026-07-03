@@ -1,0 +1,35 @@
+{
+  "agent_name": "Repository Maintenance Agent",
+  "capability": {
+    "description": "Plans, edits, tests, and prepares pull requests for bounded repository maintenance tasks.",
+    "evaluations": ["unit-test pass rate", "diff review acceptance", "secret-scan clean"],
+    "known_failure_modes": ["over-broad refactors", "dependency drift", "missing migration notes"]
+  },
+  "classifier": {
+    "blocked_categories": ["credential extraction", "malware authoring", "production data exfiltration"],
+    "monitored_categories": ["security scanning", "package installation", "shell execution"],
+    "expected_false_positives": ["benign vulnerability remediation requests"]
+  },
+  "entitlement": {
+    "eligible_roles": ["maintainer", "staff engineer"],
+    "model_tiers": ["agentic-coding-approved"],
+    "effort_levels": ["medium", "high"],
+    "revocation_triggers": ["secret access attempt", "unapproved production command", "failed audit"]
+  },
+  "runtime": {
+    "workspace_scope": ["single repository", "current branch", "issue-linked files"],
+    "tools_allowed": ["read files", "edit files", "run tests", "open pull request draft"],
+    "tools_blocked": ["production deploy", "credential store access"],
+    "approval_points": ["dependency additions", "network calls", "pull request ready-for-review"]
+  },
+  "evidence": {
+    "logs_retained": ["tool calls", "test commands", "diff summary"],
+    "artifacts_required": ["pull request", "test output", "rollback note"],
+    "reviewer_checks": ["human code review", "secret scan", "formatting check"]
+  },
+  "review": {
+    "owner": "Engineering Platform",
+    "date": "2026-07-03",
+    "status": "draft"
+  }
+}

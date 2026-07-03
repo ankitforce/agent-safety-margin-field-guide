@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ankitforce/agent-safety-margin-field-guide/schemas/agent-safety-margin-record.schema.json",
+  "title": "Agent Safety Margin Record",
+  "type": "object",
+  "required": ["agent_name", "capability", "classifier", "entitlement", "runtime", "evidence", "review"],
+  "properties": {
+    "agent_name": { "type": "string" },
+    "capability": {
+      "type": "object",
+      "required": ["description", "evaluations"],
+      "properties": {
+        "description": { "type": "string" },
+        "evaluations": { "type": "array", "items": { "type": "string" } },
+        "known_failure_modes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "classifier": {
+      "type": "object",
+      "properties": {
+        "blocked_categories": { "type": "array", "items": { "type": "string" } },
+        "monitored_categories": { "type": "array", "items": { "type": "string" } },
+        "expected_false_positives": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "entitlement": {
+      "type": "object",
+      "properties": {
+        "eligible_roles": { "type": "array", "items": { "type": "string" } },
+        "model_tiers": { "type": "array", "items": { "type": "string" } },
+        "effort_levels": { "type": "array", "items": { "type": "string" } },
+        "revocation_triggers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "workspace_scope": { "type": "array", "items": { "type": "string" } },
+        "tools_allowed": { "type": "array", "items": { "type": "string" } },
+        "tools_blocked": { "type": "array", "items": { "type": "string" } },
+        "approval_points": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "logs_retained": { "type": "array", "items": { "type": "string" } },
+        "artifacts_required": { "type": "array", "items": { "type": "string" } },
+        "reviewer_checks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["owner", "date"],
+      "properties": {
+        "owner": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "approved", "blocked", "revoked"] }
+      }
+    }
+  }
+}

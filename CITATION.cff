@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: Agent Safety Margin Field Guide
+message: If you use this field guide, cite the companion repo and article.
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Ankit
+url: https://github.com/ankitforce/agent-safety-margin-field-guide
+date-released: 2026-07-03

@@ -1,0 +1,21 @@
+{
+  "name": "Agent Safety Margin Field Guide",
+  "canonical_article_url": "https://ankitkumar3514.substack.com/p/agent-safety-margin",
+  "public_repo_url": "https://github.com/ankitforce/agent-safety-margin-field-guide",
+  "read_order": [
+    "README.md",
+    "docs/agent-safety-margin.md",
+    "checklists/agent-safety-margin-checklist.md",
+    "schemas/agent-safety-margin-record.schema.json",
+    "agent/tasks.md"
+  ],
+  "artifacts": {
+    "framework": "docs/agent-safety-margin.md",
+    "checklist": "checklists/agent-safety-margin-checklist.md",
+    "model_entitlement_record": "templates/model-entitlement-decision-record.md",
+    "jailbreak_triage": "templates/jailbreak-severity-triage.md",
+    "schema": "schemas/agent-safety-margin-record.schema.json",
+    "example": "examples/agent-safety-margin-record.example.json",
+    "sources": "sources.md"
+  }
+}
